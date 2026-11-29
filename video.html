@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Video | Bella</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/video.css">
+    <link rel="stylesheet" href="css/transition.css">
+    <link rel="stylesheet" href="css/music.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">My Profile.</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="video.html" class="active">Video</a>
+            <a href="comment.html">Your Comments</a>
+        </nav>
+
+    </header>
+
+
+    <!-- SECTION 1: INTRODUCTION -->
+
+    <section class="video-intro" id="intro">
+
+        <div class="intro-scene">
+
+            <!-- VIDEO BACKGROUND -->
+
+            <video class="intro-video"
+                    id="introVideo"
+                    autoplay
+                     muted
+                     loop
+                    playsinline>
+
+            <source src="videos/background3.mov"
+                     type="video/mp4">
+
+            </video>
+
+<div class="video-overlay"></div>
+
+            <div class="intro-content">
+
+                <p class="label">THE MOTION COLLECTION</p>
+
+                <h1>My <i>Video.</i></h1>
+
+                <p>
+                    Where creativity comes to life.
+                </p>
+
+                <a href="#featured"
+                   class="scroll-indicator">
+
+                    SCROLL TO EXPLORE
+
+                    <span>↓</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 2: FEATURED VIDEO -->
+
+    <section class="featured-section" id="featured">
+
+        <img src="images/tree-left.png"
+             class="featured-decoration"
+             alt="">
+
+        <div class="section-heading reveal">
+
+            <p class="label">01 — FEATURED FILM</p>
+
+            <h2>My Featured <i>Animation.</i></h2>
+
+            <p>
+                Bringing imagination to life through motion.
+            </p>
+
+        </div>
+
+        <div class="cinema-frame reveal">
+
+            <div class="cinema-header">
+
+                <div class="cinema-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <p>BELLA'S CREATIVE STUDIO</p>
+
+                <span>01 / FILM</span>
+
+            </div>
+
+        <video id="featuredVideo"
+         controls
+         playsinline
+         preload="metadata">
+
+        <source src="C:\Users\User\OneDrive\เอกสาร\IM22503 Web Programming\IndividualAssignment\videos\Enderman And Turtle.mp4"
+                type="video/mp4">
+
+        Your browser does not support video playback.
+
+        </video> 
+        </div>
+
+        <div class="featured-description reveal">
+
+            <p class="label">3D ANIMATION / BLENDER</p>
+
+            <h3>Enderman & Turtle</h3>
+
+            <p>
+                A short 3D animated story about an Enderman
+                helping a turtle reach its destination.
+                This project explores character modelling,
+                animation, camera movement and visual storytelling.
+            </p>
+
+            <div class="tags">
+                <span>Blender</span>
+                <span>3D Animation</span>
+                <span>Storytelling</span>
+            </div>
+
+        </div>
+
+    </section>
+
+        
+
+    <!-- SECTION 4: NEXT PAGE -->
+
+    <section class="ending-section">
+
+        <img src="images/tree-right.png"
+             class="ending-decoration"
+             alt="">
+
+        <div class="ending-content reveal">
+
+            <p class="label">THE JOURNEY CONTINUES</p>
+
+            <h2>
+                I'd Love to Hear <i>From You.</i>
+            </h2>
+
+            <p>
+                Thank you for exploring my creative journey.
+                Feel free to share your thoughts and feedback.
+            </p>
+
+            <a href="comment.html"
+               class="next-button">
+
+                Leave a Comment ↗
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- VIDEO POPUP -->
+
+    <dialog class="video-modal"
+            id="videoModal"
+            aria-labelledby="modalTitle">
+
+        <button type="button"
+                class="close-modal"
+                aria-label="Close video">
+            ×
+        </button>
+
+        <div class="modal-player">
+
+            <video id="modalVideo"
+                   controls
+                   playsinline
+                   preload="metadata">
+            </video>
+
+        </div>
+
+        <div class="modal-content">
+
+            <p class="label">NOW SHOWING</p>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <p id="videoError"
+               role="status"></p>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Every frame tells a story ♡</p>
+
+        <p>© 2026 Bella's Personal Space</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/video.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/music.js"></script>
+</body>
+</html>

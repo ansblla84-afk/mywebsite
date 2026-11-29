@@ -1,0 +1,926 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: #60434f;
+
+    background: linear-gradient(
+        180deg,
+        #f3d4e2,
+        #fff9f5 35%,
+        #f6dce7 65%,
+        #fff7f5
+    );
+
+    overflow-x: clip;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+h1 i, h2 i {
+    color: #b56c8c;
+    font-weight: 400;
+}
+
+.label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #946078;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #795c69;
+    line-height: 1.9;
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #a65d80;
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    position: fixed;
+
+    top: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 95%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 40px;
+    padding: 12px 28px;
+
+    background: rgba(255, 244, 249, 0.85);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid white;
+    border-radius: 50px;
+
+    box-shadow: 0 10px 35px #88536e15;
+
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 13px;
+    white-space: nowrap;
+
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #a85479;
+}
+
+
+/* =========================
+   PAGE 1: INTRO PARALLAX
+========================= */
+
+.portfolio-intro {
+    height: 200vh;
+}
+
+.intro-scene {
+    position: sticky;
+
+    top: 0;
+    height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.intro-text {
+    position: relative;
+
+    width: 85%;
+
+    text-align: center;
+
+    z-index: 5;
+}
+
+.intro-text h1 {
+    font-size: clamp(45px, 8vw, 120px);
+
+    letter-spacing: -3px;
+    line-height: 1.15;
+}
+
+
+/* FLOWER DECORATIONS */
+
+.decoration {
+    position: absolute;
+
+    pointer-events: none;
+    will-change: transform;
+}
+
+.deco-left {
+    top: 0;
+    left: 0;
+
+    width: 43vw;
+
+    transform: translateX(-30%);
+}
+
+.deco-right {
+    bottom: 0;
+    right: 0;
+
+    width: 40vw;
+
+    transform: translateX(30%);
+}
+
+.deco-petals {
+    width: 85%;
+    height: 75%;
+
+    object-fit: contain;
+
+    opacity: 0.5;
+}
+
+
+/* SCROLL INDICATOR */
+
+.scroll-indicator {
+    display: inline-block;
+
+    margin-top: 35px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    color: #946078;
+
+    text-align: center;
+}
+
+.scroll-indicator span {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    margin: 15px auto;
+
+    border: 1px solid #bc879f;
+    border-radius: 50%;
+
+    font-size: 24px;
+
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+
+}
+
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.section-heading {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4.5vw, 65px);
+    line-height: 1.2;
+}
+
+.section-heading > p:last-child {
+    margin-top: 18px;
+
+    font-size: 14px;
+
+    color: #795c69;
+}
+
+.portfolio-section {
+    min-height: 100vh;
+
+    padding: 110px 8% 65px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================
+   PAGE 2: MY EXPERIENCES
+========================= */
+
+.experience-grid,
+.project-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 28px;
+
+    width: 100%;
+    max-width: 1040px;
+
+    margin: 0 auto;
+}
+
+.experience-card,
+.project-card {
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 12px;
+
+    background: #fffafaeb;
+
+    border: 1px solid white;
+    border-radius: 22px;
+
+    box-shadow:
+        5px 7px 0 #e8c8d6,
+        10px 18px 35px #9e6a8122;
+}
+
+.experience-next {
+    margin-top: 35px;
+}
+
+
+/* =========================
+   PAGE 3: HORIZONTAL GALLERY
+========================= */
+
+.horizontal-section {
+    position: relative;
+}
+
+.gallery-sticky {
+    padding: 110px 6% 55px;
+
+    min-height: 100vh;
+}
+
+.is-horizontal .gallery-sticky {
+
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.gallery-window {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding: 15px 12px 28px;
+}
+
+.is-horizontal .gallery-window {
+    overflow: clip;
+}
+
+.gallery-track {
+    position: relative;
+
+    display: flex;
+    gap: 28px;
+
+    width: max-content;
+
+    will-change: transform;
+}
+
+.gallery-track .project-card {
+
+    width: clamp(320px, 34vw, 500px);
+
+    flex-shrink: 0;
+}
+
+.is-horizontal .section-heading {
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   PROJECT CARDS
+========================= */
+
+.project-card {
+    width: 100%;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s,
+        box-shadow 0.35s;
+}
+
+.project-card:hover {
+
+    transform:
+        perspective(1000px)
+        translateY(-6px)
+        rotateX(2deg);
+
+    box-shadow:
+        5px 7px 0 #e8c8d6,
+        10px 25px 45px #9e6a8133;
+}
+
+
+/* PROJECT IMAGE */
+
+.project-image {
+
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #f6e1e9,
+        #e8b9ce
+    );
+}
+
+.project-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s;
+}
+
+.project-card:hover img {
+    transform: scale(1.06);
+}
+
+
+/* MISSING IMAGE PLACEHOLDER */
+
+.project-image.missing::after {
+
+    content: "PROJECT IMAGE";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #94627a;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* PROJECT DESCRIPTION */
+
+.project-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 12px 15px;
+}
+
+.category {
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #946078;
+
+    margin-bottom: 12px;
+}
+
+.project-content h3 {
+    font-size: 25px;
+
+    margin-bottom: 12px;
+}
+
+.project-description {
+    color: #795c69;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.project-link {
+
+    margin-top: auto;
+    padding-top: 18px;
+
+    font-size: 12px;
+
+    color: #9f5d7c;
+}
+
+
+/* =========================
+   GALLERY PROGRESS
+========================= */
+
+.progress-bar {
+    display: none;
+
+    width: 180px;
+    height: 4px;
+
+    margin: 10px auto;
+
+    background: #e6bfce;
+
+    border-radius: 10px;
+}
+
+.is-horizontal .progress-bar {
+    display: block;
+}
+
+.progress-fill {
+    width: 100%;
+    height: 100%;
+
+    background: #ad6d8a;
+
+    border-radius: 10px;
+
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.gallery-hint {
+
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #946078;
+}
+
+
+/* =========================
+   PAGE 4: WEB DEVELOPMENT
+========================= */
+
+.portfolio-next {
+    margin-top: 35px;
+
+    text-align: center;
+}
+
+.next-button {
+    display: inline-block;
+
+    padding: 15px 30px;
+
+    border-radius: 50px;
+
+    background: #a45e80;
+
+    color: white;
+
+    font-size: 14px;
+
+    box-shadow: 0 10px 25px #ad789040;
+
+    transition: transform 0.3s;
+}
+
+.next-button:hover {
+    transform: translateY(-5px);
+}
+
+
+/* =========================
+   PROJECT POPUP
+========================= */
+
+.project-modal {
+    position: fixed;
+    inset: 0;
+
+    margin: auto;
+
+    width: 90%;
+    max-width: 750px;
+    max-height: 85vh;
+
+    padding: 15px;
+
+    overflow-y: auto;
+
+    border: 1px solid white;
+    border-radius: 25px;
+
+    background: #fff8fa;
+    color: #60434f;
+
+    box-shadow: 0 30px 80px #43263750;
+}
+
+.project-modal::backdrop {
+
+    background: #39243280;
+
+    backdrop-filter: blur(8px);
+}
+
+.project-modal > img {
+
+    display: block;
+
+    width: 100%;
+    max-height: 400px;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+
+    background: #f1dce5;
+}
+
+.close-modal {
+    position: absolute;
+
+    top: 25px;
+    right: 25px;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid white;
+    border-radius: 50%;
+
+    background: #fff8fa;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    z-index: 3;
+}
+
+.modal-content {
+    padding: 30px 20px;
+}
+
+.modal-content h2 {
+    font-size: 35px;
+
+    margin-bottom: 20px;
+}
+
+.modal-content > p:not(.label) {
+    line-height: 1.9;
+
+    color: #795c69;
+}
+
+.modal-content h3 {
+    margin-top: 30px;
+
+    font-size: 22px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.tags span {
+
+    padding: 8px 16px;
+
+    border: 1px solid #dfb6c8;
+    border-radius: 30px;
+
+    background: #ffffff65;
+
+    font-size: 11px;
+}
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal {
+
+    transition:
+        opacity 0.9s,
+        translate 0.9s,
+        transform 0.35s;
+}
+
+.js-enabled .reveal:not(.visible) {
+
+    opacity: 0;
+
+    translate: 0 40px;
+}
+
+.js-enabled .reveal.visible {
+
+    opacity: 1;
+
+    translate: 0 0;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    padding: 35px;
+
+    text-align: center;
+
+    color: #946078;
+
+    font-size: 12px;
+
+    line-height: 2;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+
+        gap: 8px;
+        padding: 12px 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .intro-text h1 {
+        letter-spacing: -1px;
+    }
+
+    .deco-left,
+    .deco-right {
+
+        width: 65vw;
+    }
+
+    .portfolio-section {
+
+        padding: 135px 7% 70px;
+    }
+
+    .gallery-sticky {
+
+        padding: 135px 7% 70px;
+    }
+
+    .gallery-track .project-card {
+
+        width: min(75vw, 420px);
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .experience-grid,
+    .project-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .project-content h3 {
+
+        font-size: 22px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .portfolio-intro {
+        height: 100vh;
+    }
+
+    *, *::before, *::after {
+
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .decoration,
+    .intro-text {
+
+        transform: none !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        translate: none !important;
+    }
+
+}
+/* =================================
+   PORTFOLIO INTRO BACKGROUND
+================================= */
+
+.intro-scene {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* BACKGROUND IMAGE */
+
+.intro-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+
+    transform: scale(1.08);
+    will-change: transform;
+}
+
+/* SOFT PINK OVERLAY */
+
+.intro-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(255, 239, 246, 0.50);
+
+    z-index: 1;
+}
+
+/* DECORATIONS */
+
+.intro-scene .decoration {
+    z-index: 2;
+}
+
+/* TEXT */
+
+.intro-text {
+    position: relative;
+    z-index: 5;
+}
+
+/* kalau background gelap, guna warna putih */
+/*
+.intro-text h1,
+.intro-text h1 i,
+.intro-text .label,
+.intro-text .description,
+.intro-text .scroll-indicator {
+    color: white;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.intro-text .scroll-indicator span {
+    border-color: white;
+}
+*/

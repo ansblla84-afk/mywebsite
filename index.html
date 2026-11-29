@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bella's Personal Space</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/transition.css">
+    <link rel="stylesheet" href="css/music.css">
+</head>
+
+<body>
+    <!-- HANDWRITING WELCOME ANIMATION -->
+
+<div class="welcome-intro" id="welcomeIntro">
+
+    <svg class="welcome-writing"
+         viewBox="0 0 510 160"
+         role="img"
+         aria-label="Welcome">
+
+        <path
+            pathLength="1"
+            d="
+            M20 94
+            C39 91 50 39 67 33
+            C92 22 47 104 62 113
+            C79 125 99 65 110 48
+            C103 70 85 113 103 113
+            C127 113 157 42 146 28
+            C132 16 124 89 163 93
+
+            C179 94 197 77 188 72
+            C178 64 164 88 167 100
+            C170 116 190 113 207 89
+
+            C224 65 244 31 233 24
+            C219 15 203 68 201 94
+            C199 117 216 116 235 89
+
+            C243 71 263 68 264 80
+            C262 88 255 84 259 78
+            C250 68 233 89 235 101
+            C239 116 259 113 278 90
+
+            C286 70 306 69 310 81
+            C315 97 298 116 286 109
+            C271 101 279 77 294 74
+            C306 70 307 83 304 91
+            C311 99 325 95 336 81
+
+            C330 96 325 108 325 110
+            C332 91 347 71 357 77
+            C365 82 353 101 352 110
+            C361 90 377 71 386 78
+            C395 85 376 109 386 111
+            C398 115 413 98 423 88
+
+            C440 92 455 76 444 72
+            C433 67 418 89 423 102
+            C431 124 461 103 486 84
+            "
+        />
+
+    </svg>
+
+</div>
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            My Profile.
+        </a>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="video.html">Video</a>
+            <a href="comment.html">Your Comments</a>
+        </nav>
+
+    </header>
+
+    <!-- Parallax Section -->
+    <section class="parallax-section" id="parallax">
+
+        <div class="scene">
+
+        <!-- Layer 1: Background -->
+        <img src="images/background.jpg"
+            class="background"
+            id="background">
+
+        <!-- Layer 2: Railing -->
+        <img src="images/railing.png"
+            class="railing"
+            id="railing">
+
+        <!-- Layer 3: Person -->
+        <img src="images/person.png"
+            class="person"
+             id="person">
+
+        <!-- Layer 4: Left Sakura -->
+        <img src="images/tree-left.png"
+            class="tree-left"
+            id="treeLeft">
+
+            <!-- Layer 5: Right Sakura -->
+        <img src="images/tree-right.png"
+                class="tree-right"
+                id="treeRight">
+
+        <!-- Layer 6: Falling Petals -->
+        <div class="petals" id="petals"></div>
+
+        <!-- Lighting -->
+         <div class="lighting"></div>
+
+        <!-- Text -->
+        <div class="hero-text" id="heroText">
+             <p>MY PERSONAL WEBSITE</p>
+             <h1>Welcome to My Profile</h1>
+            <span>Creativity. Knowledge. Growth.</span>
+        </div>
+
+     <!-- Scroll Indicator -->
+        <a href="#about"
+            class="scroll-indicator"
+            id="scrollIndicator">
+
+            <span>SCROLL TO EXPLORE</span>
+            <div class="arrow">↓</div>
+
+        </a>
+
+    </div>
+
+            <!-- Scroll Indicator -->
+            <a href="#about"
+               class="scroll-indicator"
+               id="scrollIndicator">
+
+                <span>SCROLL TO EXPLORE</span>
+
+                <div class="arrow">↓</div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Second Section -->
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <p class="label">01 — ABOUT THIS SPACE</p>
+
+            <h2>My personal website.</h2>
+
+            <p class="about-description">
+            My name is Anasabella binti Gipol, also known as Bella. I am from Keningau, Sabah, Malaysia.
+            This website was created for my assignment to introduce myself and share a little about 
+            my background, interest, and goals.  
+            </p>
+
+            <a href="biodata.html" class="explore-button">
+                Get to know me ↗
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Explore Section -->
+    <section class="explore-section">
+
+        <p class="label">02 — EXPLORE</p>
+
+        <h2>My Profile Overview.</h2>
+
+        <div class="card-container">
+
+            <a href="biodata.html" class="explore-card">
+                <span>01</span>
+                <h3>My Biodata</h3>
+                <p>A little more about myself.</p>
+                <div class="card-arrow">↗</div>
+            </a>
+
+            <a href="portfolio.html" class="explore-card">
+                <span>02</span>
+                <h3>My Portfolio</h3>
+                <p>Ideas brought to life.</p>
+                <div class="card-arrow">↗</div>
+            </a>
+
+            <a href="video.html" class="explore-card">
+                <span>03</span>
+                <h3>My Videos</h3>
+                <p>Moments and memories.</p>
+                <div class="card-arrow">↗</div>
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Bella's Personal Space
+    </footer>
+
+    <script src="js/homepage.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/music.js"></script>
+
+</body>
+</html>

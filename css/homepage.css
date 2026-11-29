@@ -1,0 +1,755 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff5f7;
+    color: #533b45;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: calc(100% - 20px);
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    padding: 12px 25px;
+
+    background: rgba(255, 240, 246, 0.75);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+
+    box-shadow: 0 8px 30px #39233220;
+
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 13px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #b96a88;
+}
+
+
+/* =========================
+   PARALLAX SECTION
+========================= */
+
+.parallax-section {
+    position: relative;
+
+    /* Length of scrolling animation */
+    height: 250vh;
+}
+
+.scene {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+    isolation: isolate;
+    background: #c1d9e9;
+}
+
+
+/* =========================
+   BACKGROUND IMAGE
+========================= */
+
+.background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 1;
+
+    transform: scale(1);
+    will-change: transform;
+}
+
+
+/* =========================
+   CINEMATIC LIGHTING
+========================= */
+
+.lighting {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 220, 235, 0.12),
+        transparent 40%,
+        rgba(15, 19, 26, 0.35)
+    );
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* =========================
+   FOREGROUND TREES
+========================= */
+
+.tree-left,
+.tree-right {
+    position: absolute;
+
+    top: 0;
+    width: 55vw;
+    height: 110vh;
+
+    object-fit: contain;
+
+    z-index: 5;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.tree-left {
+    left: -5%;
+    object-position: left center;
+    transform-origin: left center;
+}
+
+.tree-right {
+    right: -5%;
+    object-position: right center;
+    transform-origin: right center;
+}
+
+
+/* =========================
+   TEXT REVEAL
+========================= */
+
+.hero-text {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+
+    width: 90%;
+
+    transform: translate(-50%, 40px);
+
+    text-align: center;
+    color: white;
+
+    opacity: 0;
+    z-index: 3;
+
+    text-shadow: 0 3px 20px #0006;
+
+    will-change: transform, opacity;
+}
+
+.hero-text p {
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(38px, 5vw, 80px);
+    font-weight: 400;
+
+    letter-spacing: -2px;
+}
+
+.hero-text span {
+    display: block;
+    margin-top: 20px;
+
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   SAKURA PETALS
+========================= */
+
+.petals {
+    position: absolute;
+    inset: 0;
+
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+
+    width: 12px;
+    height: 19px;
+
+    border-radius: 90% 0 90% 40%;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0e9,
+        #ed91b0
+    );
+
+    opacity: 0.8;
+
+    animation: falling linear infinite;
+}
+
+@keyframes falling {
+
+    0% {
+        transform: translate3d(0, -30px, 0)
+                   rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(90px, 50vh, 0)
+                   rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(-40px, 110vh, 0)
+                   rotate(360deg);
+    }
+}
+
+
+/* =========================
+   SCROLL INDICATOR
+========================= */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: white;
+    text-align: center;
+
+    z-index: 8;
+}
+
+.scroll-indicator span {
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    margin: 15px auto 0;
+
+    font-size: 25px;
+
+    border: 1px solid white;
+    border-radius: 50%;
+
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 100px 10%;
+
+    background: linear-gradient(
+        145deg,
+        #fffafb,
+        #f4d9e4
+    );
+
+    text-align: center;
+}
+
+.about-content {
+    max-width: 800px;
+}
+
+.label {
+    color: #af6f88;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.about-content h2,
+.explore-section h2 {
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 400;
+
+    letter-spacing: -1px;
+}
+
+.about-description {
+    max-width: 550px;
+
+    margin: 30px auto;
+
+    font-size: 16px;
+    line-height: 2;
+
+    color: #866c78;
+}
+
+.explore-button {
+    display: inline-block;
+
+    margin-top: 15px;
+    padding: 15px 30px;
+
+    background: #bc7895;
+    color: white;
+
+    border-radius: 50px;
+
+    transition: 0.3s;
+}
+
+.explore-button:hover {
+    background: #9c5a77;
+    transform: translateY(-4px);
+}
+
+
+/* =========================
+   EXPLORE SECTION
+========================= */
+
+.explore-section {
+    padding: 100px 10%;
+    background: #fff8fa;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.explore-card {
+    position: relative;
+    min-height: 250px;
+
+    padding: 30px;
+
+    border-radius: 20px;
+    border: 1px solid white;
+
+    background: linear-gradient(
+        145deg,
+        #fff,
+        #f2dce6
+    );
+
+    box-shadow: 0 15px 40px #ae78941a;
+
+    transition: 0.4s;
+}
+
+.explore-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 45px #ae789440;
+}
+
+.explore-card span {
+    color: #bb7896;
+    font-size: 13px;
+}
+
+.explore-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+
+    margin-top: 35px;
+}
+
+.explore-card p {
+    font-size: 14px;
+    color: #947987;
+    margin-top: 15px;
+}
+
+.card-arrow {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+
+    font-size: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 12px;
+    color: #947987;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        width: 95%;
+        gap: 10px;
+        padding: 12px;
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .tree-left,
+    .tree-right {
+        width: 65vw;
+    }
+
+    .hero-text {
+        top: 24%;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .parallax-section {
+        height: 100vh;
+    }
+
+    .hero-text {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    .petal,
+    .arrow {
+        animation: none;
+    }
+}
+/* BACKGROUND */
+
+.background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+
+/* RAILING */
+
+.railing {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: auto;
+
+    z-index: 2;
+    transform-origin: bottom center;
+}
+
+
+/* PERSON */
+
+.person {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+
+    height: 68vh;
+    width: auto;
+
+    object-fit: contain;
+
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+
+    z-index: 3;
+}
+
+
+/* LEFT SAKURA */
+
+.tree-left {
+    position: absolute;
+
+    top: 0;
+    bottom: auto;
+    left: 0;
+
+    width: 50vw;
+    height: auto;
+
+    object-fit: contain;
+    transform-origin: top left;
+
+    z-index: 5;
+}
+
+
+/* RIGHT SAKURA */
+
+.tree-right {
+    position: absolute;
+
+    top: auto;
+    bottom: 0;
+    right: 0;
+
+    width: 43vw;
+    height: auto;
+
+    object-fit: contain;
+    transform-origin: bottom right;
+
+    z-index: 5;
+}
+
+
+/* OTHER LAYERS */
+
+.lighting {
+    z-index: 4;
+}
+
+.petals {
+    z-index: 6;
+}
+
+.hero-text {
+    z-index: 7;
+}
+
+.scroll-indicator {
+    z-index: 8;
+}
+/* =========================
+   HANDWRITING WELCOME
+========================= */
+
+.welcome-intro {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    animation: hideWelcome 3s linear forwards;
+}
+
+/* SVG WRITING */
+
+.welcome-writing {
+    width: 55vw;
+    max-width: 850px;
+
+    overflow: visible;
+
+    filter: drop-shadow(
+        0 3px 8px rgba(0, 0, 0, 0.25)
+    );
+}
+
+
+/* HANDWRITING STROKE */
+
+.welcome-writing path {
+
+    fill: none;
+
+    stroke: #fff5f7;
+    stroke-width: 4;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    animation: handwriting 2.2s linear forwards;
+}
+
+
+/* DRAW THE TEXT */
+
+@keyframes handwriting {
+
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+
+/* REMOVE WELCOME */
+
+@keyframes hideWelcome {
+
+    0%, 67% {
+        opacity: 1;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    85% {
+        opacity: 1;
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+    }
+
+    100% {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+        visibility: hidden;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .welcome-writing {
+        width: 85vw;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .welcome-intro {
+        display: none;
+    }
+
+}

@@ -1,0 +1,98 @@
+
+/* ==============================
+   PAGE TRANSITION
+============================== */
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #e8b4cb,
+        #f8dce8,
+        #fff0f5
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 999999;
+
+    pointer-events: none;
+
+    transform: translateY(-100%);
+}
+
+
+/* FLOWER SYMBOL */
+
+.page-transition::after {
+    content: "✿";
+
+    font-size: 65px;
+
+    color: white;
+
+    text-shadow: 0 5px 15px
+        rgba(150, 80, 110, 0.15);
+}
+
+
+/* ENTER NEW PAGE */
+
+.page-transition.entering {
+
+    animation: pageEnter 0.65s ease-in-out forwards;
+
+}
+
+@keyframes pageEnter {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100%);
+    }
+
+}
+
+
+/* LEAVE CURRENT PAGE */
+
+.page-transition.leaving {
+
+    animation: pageLeave 0.65s ease-in-out forwards;
+
+    pointer-events: auto;
+
+}
+
+@keyframes pageLeave {
+
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page-transition {
+        display: none;
+    }
+
+}
